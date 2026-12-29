@@ -77,9 +77,9 @@ jobs:
         run: npm run test:e2e
 
   # The libraries accept Mongoose 8 and 9 (and class-validator 0.14 and 0.15); the job above runs on the versions
-  # pinned in the lockfile, this one swaps in the newest majors. No end-to-end tests: see the changelog of the mongoose lib.
+  # pinned in the lockfile (Mongoose 9, class-validator 0.14), this one swaps in the other majors. No end-to-end tests here.
   compat:
-    name: Mongoose 9, class-validator 0.15
+    name: Mongoose 8, class-validator 0.15
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -92,8 +92,9 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Install the newest majors
-        run: npm install --no-save mongoose@9 class-validator@0.15
+      # In the workspaces too, otherwise the example app and the e2e tests get a nested copy of the pinned versions
+      - name: Install the other majors
+        run: npm install --no-save mongoose@8 class-validator@0.15 --include-workspace-root -w apps/example-app -w e2e
       - name: Type-check
         run: npm run type-check
       - name: Unit tests
