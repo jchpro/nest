@@ -55,7 +55,7 @@ Before finishing a change, run `type-check`, `lint:check`, `test`, `test:e2e` (w
 - The npm trusted publisher of each package is bound to its workflow *file name* (`publish-<lib>.yaml`): never rename those files. Publish workflows run on a tag only, deliberately without `workflow_dispatch`, and use OIDC (no `NPM_TOKEN`).
 - Never publish, tag/push release tags, or run `npm publish` / `npm deprecate` / anything else that changes the npm registry or account unless asked explicitly. `release.mjs` may only be run with `--dry-run` unless asked.
 
-<!-- overseer:begin id=nest hash=17efe828 -->
+<!-- overseer:begin id=nest hash=ae53aaeb -->
 <!-- Managed by the overseer repo. Do not edit between the markers; change the rules there. -->
 
 ## CI and Actions minutes
@@ -86,7 +86,7 @@ The account's free Actions minutes are limited. Private repos spend them; public
 
 ## Language
 
-- Chat, code, comments, commits and issues are in English.
+- Code, comments, commits and issues are in English.
 - User-facing text follows each app's own languages, which may be one or several.
 
 ## Privacy and secrets
