@@ -1,10 +1,10 @@
 import { ApiQueryResultResponse, PaginationParams, SortingType } from '@jchpro/nest-common/openapi';
-import { type FilterQueryProvider, MongooseCrudModule, QueryService } from '@jchpro/nest-mongoose';
+import { type FilterQueryProvider, MongooseCrudModule, type MongooseFilter, QueryService } from '@jchpro/nest-mongoose';
 import { Controller, Get, Query, ValidationPipe } from '@nestjs/common';
 import { InjectModel, MongooseModule, Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { ApiPropertyOptional, IntersectionType } from '@nestjs/swagger';
 import { IsOptional, IsString } from 'class-validator';
-import { type FilterQuery, type HydratedDocument, type Model } from 'mongoose';
+import { type HydratedDocument, type Model } from 'mongoose';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp, type TestApp } from './helpers/app.js';
 import { uniqueDatabaseUri } from './helpers/mongo.js';
@@ -34,7 +34,7 @@ class DogsQuery
   @IsOptional()
   breed?: string;
 
-  getFilters(): FilterQuery<Dog> {
+  getFilters(): MongooseFilter<Dog> {
     return this.breed ? { breed: this.breed } : {};
   }
 }

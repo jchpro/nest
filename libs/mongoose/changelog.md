@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Known issues
 
-- With Mongoose 9, `@nestjs/mongoose` (12.0.1) fails on `@Prop({ type: mongoose.Schema.Types.ObjectId })` (`Cannot set properties of undefined`), which is upstream and not in this package.
+- With Mongoose 9, `@nestjs/mongoose` (12.0.1) fails on `@Prop({ type: mongoose.Schema.Types.ObjectId })` (`Cannot set properties of undefined`), which is upstream and not in this package. It works with `@nestjs/mongoose` 12.0.3.
 
 ## [2.0.1] - 2026-10-13
 

@@ -1,10 +1,9 @@
 import { CoerceBoolean } from '@jchpro/nest-common';
 import { ApiEnum, ApiEnumOptional, PaginationParams, SortingType } from '@jchpro/nest-common/openapi';
-import { type FilterQueryProvider } from '@jchpro/nest-mongoose';
+import { type FilterQueryProvider, type MongooseFilter } from '@jchpro/nest-mongoose';
 import { ApiProperty, ApiPropertyOptional, IntersectionType, PickType, PartialType } from '@nestjs/swagger';
 import { Expose } from 'class-transformer';
 import { IsBoolean, IsEnum, IsMongoId, IsNotEmpty, IsOptional, IsString } from 'class-validator';
-import { type FilterQuery } from 'mongoose';
 import { TransformMongoId } from '../shared/app-schema.js';
 import { CatBreed } from './cat-breed.js';
 import { type Cat } from './cat.schema.js';
@@ -82,7 +81,7 @@ export class CatsQuery
   @IsOptional()
   deleted?: boolean;
 
-  getFilters(): FilterQuery<Cat> {
+  getFilters(): MongooseFilter<Cat> {
     return {
       ...(this.breed && { breed: this.breed }),
       ...(this.ownerId && { owner: this.ownerId }),
